@@ -18,11 +18,6 @@ ANTHROPIC_API_KEY=sk-ant-your-actual-key-here
 
 **Use the start command**
 ```bash
-gunicorn -c gunicorn_config.py app:app
-```
-
-**Option:2**
-```bash
 gunicorn --bind 0.0.0.0:8000 --workers 4 --timeout 120 app:app
 ```
 
