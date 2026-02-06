@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Experience Translator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #4a90a4;
+            box-shadow: 0 0 0 2px rgba(74, 144, 164, 0.2);
+        }
+        
+        button {
+            background-color: #4a90a4;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+        }
+        
+        button:hover {
+            background-color: #3d7a8c;
+        }
+        
+        .result-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .result-box {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 4px;
+            border-left: 4px solid #4a90a4;
+        }
+        
+        .result-box pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin: 0;
+            font-family: inherit;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        
+        .error-box {
+            background-color: #fff5f5;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid #e53e3e;
+            color: #c53030;
+            margin-top: 20px;
+        }
+        
+        .original-section {
+            margin-top: 20px;
+        }
+        
+        .original-box {
+            background-color: #fffbeb;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 4px solid #d69e2e;
+            font-style: italic;
+            color: #744210;
+        }
+        
+        .instructions {
+            background-color: #ebf8ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #2c5282;
+        }
+        
+        .instructions ul {
+            margin: 10px 0 0 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Resume Experience Translator</h1>
+    <p class="subtitle">Transform informal work descriptions into professional resume language</p>
+    
+    <div class="container">
+        <div class="instructions">
+            <strong>How to use:</strong>
+            <ul>
+                <li>Describe your work experience in your own words - casual language is fine!</li>
+                <li>Include what you actually did, any responsibilities, and time period if known</li>
+                <li>The translator will convert it to professional resume bullet points</li>
+            </ul>
+        </div>
+        
+        <form action="/translate" method="POST">
+            <label for="experience">Your Work Experience (in your own words):</label>
+            <textarea 
+                id="experience" 
+                name="experience" 
+                placeholder="Example: I worked at my cousin's auto shop for about 2 years. Mostly I was changing oil, rotating tires, and helping customers figure out what was wrong with their cars. Sometimes I had to order parts and keep track of inventory. It was pretty busy on weekends."
+            >{{ original_text if original_text else '' }}</textarea>
+            
+            <button type="submit">Translate to Professional</button>
+        </form>
+        
+        {% if error %}
+        <div class="error-box">
+            <strong>Error:</strong> {{ error }}
+        </div>
+        {% endif %}
+        
+        {% if success and translated_text %}
+        <div class="result-section">
+            <h2>Professional Version:</h2>
+            <div class="result-box">
+                <pre>{{ translated_text }}</pre>
+            </div>
+            
+            {% if original_text %}
+            <div class="original-section">
+                <h3>Original Input:</h3>
+                <div class="original-box">
+                    {{ original_text }}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
